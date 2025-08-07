@@ -1,0 +1,12 @@
+.vscode/
+test
+uespm
+*.o
+*.so
+build/
+b/
+
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
