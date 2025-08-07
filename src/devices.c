@@ -21,25 +21,20 @@ int get_devices(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_r
     int i;
     for (i = 0; ports[i] != NULL; i++) {
         struct sp_port *port = ports[i];
-        struct blob_buf ib = {0};
-        blob_buf_init(&ib, 0);
+        void *item = blobmsg_open_table(&b, NULL);
 
         const char *name = sp_get_port_name(port);
-        if (name) blobmsg_add_string(&ib, "port", name);
+        if (name) blobmsg_add_string(&b, "port", name);
 
         int vid;
         int pid;
         
         if (sp_get_port_usb_vid_pid(port, &vid, &pid) == SP_OK) {
-            blobmsg_add_u32(&ib, "vendor_id", vid);
-            blobmsg_add_u32(&ib, "product_id", pid);
+            blobmsg_add_u32(&b, "vendor_id", vid);
+            blobmsg_add_u32(&b, "product_id", pid);
         }
 
-        void *item = blobmsg_open_table(&b, NULL);
-        blobmsg_add_field(&b, BLOBMSG_TYPE_TABLE, NULL, blob_data(ib.head), blob_len(ib.head));
         blobmsg_close_table(&b, item);
-
-        blob_buf_free(&ib);
     }
 
     sp_free_port_list(ports);
