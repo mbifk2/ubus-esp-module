@@ -4,10 +4,12 @@
 #include <libubox/blobmsg_json.h>
 
 #include "devices.h"
+#include "on_pin.h"
 
 int load_paths(struct ubus_context *ctx) {
     static const struct ubus_method methods[] = {
         UBUS_METHOD_NOARG("devices", get_devices),
+        UBUS_METHOD_NOARG("on", on_pin),
     };
 
     static struct ubus_object_type obj_type = UBUS_OBJECT_TYPE("esp-devices", methods);

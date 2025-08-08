@@ -5,6 +5,8 @@ add_compile_options( -g )
 
 add_executable(uespm
     ${CMAKE_SOURCE_DIR}/src/devices.c 
+    ${CMAKE_SOURCE_DIR}/src/on_pin.c
+    ${CMAKE_SOURCE_DIR}/src/ports.c
     ${CMAKE_SOURCE_DIR}/src/ubus_paths.c 
     ${CMAKE_SOURCE_DIR}/src/main.c 
 )

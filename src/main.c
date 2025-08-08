@@ -4,6 +4,7 @@
 #include <libubox/uloop.h>
 
 #include "ubus_paths.h"
+#include "ports.h"
 
 int main(void)
 {
@@ -22,5 +23,6 @@ int main(void)
     uloop_run();
     ubus_free(ctx);
     uloop_done();
+    close_all_ports();
     return 0;
 }
