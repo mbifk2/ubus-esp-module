@@ -34,7 +34,7 @@ int handle_get(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_re
     snprintf(json, sizeof(json), "{\"action\": \"get\", \"sensor\":\"%s\", \"pin\":%d, \"model\":\"%s\"}", sensor, pin, model);
 
     if (sp_blocking_write(port, json, strlen(json), 1000) < 0) {
-        return UBUS_STATUS_PERMISSION_DENIED;
+        return UBUS_STATUS_NOT_SUPPORTED;
     }
 
     struct blob_buf b = {0};

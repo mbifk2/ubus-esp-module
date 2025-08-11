@@ -29,7 +29,7 @@ int handle_onoff(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_
     snprintf(json, sizeof(json), "{\"action\":\"%s\", \"pin\":%d}", m, pin);
 
     if (sp_blocking_write(port, json, strlen(json), 1000) < 0) {
-        return UBUS_STATUS_PERMISSION_DENIED;
+        return UBUS_STATUS_NOT_SUPPORTED;
     }
 
     struct blob_buf b = {0};
