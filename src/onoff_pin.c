@@ -7,34 +7,29 @@
 
 #include "ports.h"
 
-static const struct blobmsg_policy onoff_policy[3] = {
+static const struct blobmsg_policy onoff_policy[2] = {
     [0] = { .name = "port", .type = BLOBMSG_TYPE_STRING },
     [1] = { .name = "pin", .type = BLOBMSG_TYPE_INT32 },
-    [2] = { .name = "baud", .type = BLOBMSG_TYPE_INT32 },
 };
 
 int handle_onoff(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_request_data *req, const char *m, struct blob_attr *msg) {
-    int size = 3;
+    int size = 2;
     struct blob_attr *tb[size];
     blobmsg_parse(onoff_policy, size, tb, blob_data(msg), blob_len(msg));
 
-    if (!tb[0] || !tb[1] || !tb[2]) return UBUS_STATUS_UNKNOWN_ERROR;
+    if (!tb[0] || !tb[1]) return UBUS_STATUS_INVALID_ARGUMENT;
 
     const char *name = blobmsg_get_string(tb[0]);
     int pin = blobmsg_get_u32(tb[1]);
-    int baud = blobmsg_get_u32(tb[2]);
+    int baud = 9600;
 
     struct sp_port *port = get_port(name, baud);
-    if (!port) return UBUS_STATUS_CONNECTION_FAILED;
+    if (!port) return UBUS_STATUS_INVALID_ARGUMENT;
     char json[64];
     snprintf(json, sizeof(json), "{\"action\":\"%s\", \"pin\":%d}", m, pin);
 
     if (sp_blocking_write(port, json, strlen(json), 1000) < 0) {
-        return UBUS_STATUS_UNKNOWN_ERROR;
-    }
-
-    if (sp_blocking_write(port, json, strlen(json), 1000) < 0) {
-        return UBUS_STATUS_UNKNOWN_ERROR;
+        return UBUS_STATUS_PERMISSION_DENIED;
     }
 
     struct blob_buf b = {0};

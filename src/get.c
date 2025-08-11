@@ -7,26 +7,25 @@
 
 #include "ports.h"
 
-static const struct blobmsg_policy get_policy[5] = {
+static const struct blobmsg_policy get_policy[4] = {
     [0] = { .name = "port", .type = BLOBMSG_TYPE_STRING },
     [1] = { .name = "pin", .type = BLOBMSG_TYPE_INT32 },
     [2] = { .name = "sensor", .type = BLOBMSG_TYPE_STRING },
     [3] = { .name = "model", .type = BLOBMSG_TYPE_STRING },
-    [4] = { .name = "baud", .type = BLOBMSG_TYPE_INT32 },
 };
 
 int handle_get(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_request_data *req, const char *m, struct blob_attr *msg) {
-    int size = 5;
+    int size = 4;
     struct blob_attr *tb[size];
     blobmsg_parse(get_policy, size, tb, blob_data(msg), blob_len(msg));
 
-    if (!tb[0] || !tb[1] || !tb[2] || !tb[3] || !tb[4]) return UBUS_STATUS_UNKNOWN_ERROR;
+    if (!tb[0] || !tb[1] || !tb[2] || !tb[3]) return UBUS_STATUS_INVALID_ARGUMENT;
 
     const char *name = blobmsg_get_string(tb[0]);
     int pin = blobmsg_get_u32(tb[1]);
     const char *sensor = blobmsg_get_string(tb[2]);
     const char *model = blobmsg_get_string(tb[3]);
-    int baud = blobmsg_get_u32(tb[4]);
+    int baud = 9600;
 
     struct sp_port *port = get_port(name, baud);
     if (!port) return UBUS_STATUS_CONNECTION_FAILED;
@@ -35,7 +34,7 @@ int handle_get(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_re
     snprintf(json, sizeof(json), "{\"action\": \"get\", \"sensor\":\"%s\", \"pin\":%d, \"model\":\"%s\"}", sensor, pin, model);
 
     if (sp_blocking_write(port, json, strlen(json), 1000) < 0) {
-        return UBUS_STATUS_UNKNOWN_ERROR;
+        return UBUS_STATUS_PERMISSION_DENIED;
     }
 
     struct blob_buf b = {0};
