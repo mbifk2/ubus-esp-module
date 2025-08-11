@@ -8,6 +8,7 @@ add_executable(uespm
     ${CMAKE_SOURCE_DIR}/src/onoff_pin.c
     ${CMAKE_SOURCE_DIR}/src/get.c
     ${CMAKE_SOURCE_DIR}/src/ports.c
+    ${CMAKE_SOURCE_DIR}/src/io.c
     ${CMAKE_SOURCE_DIR}/src/ubus_paths.c 
     ${CMAKE_SOURCE_DIR}/src/main.c 
 )
