@@ -1,6 +1,6 @@
 include $(TOPDIR)/rules.mk
 
-PKG_NAME:=cloud-daemon
+PKG_NAME:=ubus-esp-module
 PKG_VERSION:=1.0.0
 PKG_RELEASE:=1
 
@@ -33,7 +33,7 @@ define Package/ubus-esp-module/description
 	Allows you to send commands to ESP devices over ubus
 endef
 
-define Package/cloud-daemon/install
+define Package/ubus-esp-module/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/build/uespm $(1)/usr/bin
 	
