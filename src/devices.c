@@ -5,6 +5,8 @@
 #include <libubox/blobmsg_json.h>
 #include <libserialport.h>
 
+#include "ports.h"
+
 int get_devices(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_request_data *req, const char *m, struct blob_attr *msg) {
     void *arr;
     struct blob_buf b = {0};
@@ -30,8 +32,12 @@ int get_devices(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_r
         int pid;
         
         if (sp_get_port_usb_vid_pid(port, &vid, &pid) == SP_OK) {
-            blobmsg_add_u32(&b, "vendor_id", vid);
-            blobmsg_add_u32(&b, "product_id", pid);
+            if (!check_esp(port)) {
+                blobmsg_add_string(&b, "error", "Not an ESP device");
+            } else {
+                blobmsg_add_u32(&b, "vendor_id", vid);
+                blobmsg_add_u32(&b, "product_id", pid);
+            }
         }
 
         blobmsg_close_table(&b, item);

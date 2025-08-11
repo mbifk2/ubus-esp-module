@@ -20,7 +20,7 @@ int handle_onoff(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_
     int baud = 9600;
 
     struct sp_port *port = get_port(name, baud);
-    if (!port) return UBUS_STATUS_INVALID_ARGUMENT;
+    if (!port) return UBUS_STATUS_INVALID_COMMAND;
     char json[64];
     snprintf(json, sizeof(json), "{\"action\":\"%s\", \"pin\":%d}", m, pin);
 
