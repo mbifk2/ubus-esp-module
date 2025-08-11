@@ -51,7 +51,7 @@ int handle_get(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_re
             end--;
         }
         blobmsg_add_json_from_string(&b, response_json);
-    } else return UBUS_STATUS_PARSE_ERROR;
+    } else return UBUS_STATUS_NO_DATA;
 
     ubus_send_reply(ctx, req, b.head);
     blob_buf_free(&b);
