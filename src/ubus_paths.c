@@ -10,15 +10,15 @@
 int load_paths(struct ubus_context *ctx) {
     static const struct ubus_method methods[] = {
         UBUS_METHOD_NOARG("devices", get_devices),
-        UBUS_METHOD_NOARG("on", handle_onoff),
-        UBUS_METHOD_NOARG("off", handle_onoff),
-        UBUS_METHOD_NOARG("get", handle_get),
+        UBUS_METHOD("on", handle_onoff, onoff_policy),
+        UBUS_METHOD("off", handle_onoff, onoff_policy),
+        UBUS_METHOD("get", handle_get, get_policy),
     };
 
-    static struct ubus_object_type obj_type = UBUS_OBJECT_TYPE("esp-devices", methods);
+    static struct ubus_object_type obj_type = UBUS_OBJECT_TYPE("esp", methods);
 
     static struct ubus_object obj = {
-        .name = "esp.devices",
+        .name = "esp",
         .type = &obj_type,
         .methods = methods,
         .n_methods = ARRAY_SIZE(methods),
