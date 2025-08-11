@@ -13,11 +13,9 @@ add_executable(uespm
 )
 
 target_link_libraries(uespm
-    cjson
     ubus
     ubox
     blobmsg_json
-    uci
     serialport
 )
 
