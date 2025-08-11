@@ -25,7 +25,7 @@ define Package/ubus-esp-module
   SECTION:=utils
   CATEGORY:=Utilities
   TITLE:=ESP module for ubus
-  DEPENDS:=+libubus +libubox +libblobmsg +libblobmsg-json +libserialport
+  DEPENDS:=+libubus +libubox +libblobmsg-json +libserialport
 endef
 
 
