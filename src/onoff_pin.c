@@ -17,6 +17,7 @@ int handle_onoff(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_
     if (!tb[0] || !tb[1]) return UBUS_STATUS_INVALID_ARGUMENT;
 
     const char *name = blobmsg_get_string(tb[0]);
+    if (!check_esp(name)) return UBUS_STATUS_NO_DATA;
     int pin = blobmsg_get_u32(tb[1]);
     int baud = 9600;
 
