@@ -22,25 +22,22 @@ int get_devices(struct ubus_context *ctx, struct ubus_object *obj, struct ubus_r
 
     int i;
     for (i = 0; ports[i] != NULL; i++) {
-        struct sp_port *port = ports[i];
-        void *item = blobmsg_open_table(&b, NULL);
-
-        const char *name = sp_get_port_name(port);
-        if (name) blobmsg_add_string(&b, "port", name);
-
+        const char *name = sp_get_port_name(ports[i]);
         int vid;
         int pid;
-        
-        if (sp_get_port_usb_vid_pid(port, &vid, &pid) == SP_OK) {
-            if (!check_esp(port)) {
-                blobmsg_add_string(&b, "error", "Not an ESP device");
-            } else {
-                blobmsg_add_u32(&b, "vendor_id", vid);
-                blobmsg_add_u32(&b, "product_id", pid);
-            }
-        }
 
-        blobmsg_close_table(&b, item);
+        char vid_x[32];
+        char pid_x[32];
+
+        if (check_esp(name) && sp_get_port_usb_vid_pid(ports[i], &vid, &pid) == SP_OK) {
+            void *item = blobmsg_open_table(&b, NULL);
+            blobmsg_add_string(&b, "port", name);
+            snprintf(vid_x, sizeof(vid_x), "0x%X", vid);
+            snprintf(pid_x, sizeof(pid_x), "0x%X", pid);
+            blobmsg_add_string(&b, "vendor_id", vid_x);
+            blobmsg_add_string(&b, "product_id", pid_x);
+            blobmsg_close_table(&b, item);
+        }
     }
 
     sp_free_port_list(ports);

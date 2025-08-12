@@ -2,20 +2,21 @@
 
 #include <libserialport.h>
 
-#define MAX_PORTS 16
+#include "ports.h"
 
-static struct {
-    char name[128];
-    struct sp_port *port;
-} ports[MAX_PORTS];
-
-int check_esp(struct sp_port *port) {
+int check_esp(const char *name) {
     int vid, pid;
+    struct sp_port *port = get_port(name, 9600);
+    if (!port) return 0;
+
     if (sp_get_port_usb_vid_pid(port, &vid, &pid) != SP_OK)
         return 0;
 
-    if (vid == 0x10C4 || vid == 0x303A)
-        return 1;
+    int i;
+    for (i = 0; i < sizeof(ESP_VIDS)/sizeof(ESP_VIDS[0]); i++) {
+        if (vid == ESP_VIDS[i])
+            return 1;
+    }
     return 0;
 }
 
@@ -27,7 +28,7 @@ struct sp_port *get_port(const char *name, int baud) {
     }
     struct sp_port *port = NULL;
     if (sp_get_port_by_name(name, &port) != SP_OK) return NULL;
-    if (sp_open(port, SP_MODE_READ_WRITE) != SP_OK || !check_esp(port)) {
+    if (sp_open(port, SP_MODE_READ_WRITE) != SP_OK) {
         sp_free_port(port);
         return NULL;
     }
