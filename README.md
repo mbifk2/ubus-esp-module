@@ -1,6 +1,6 @@
 # ESP module for ubus
 ## Description
-Implements a ubus module that can communicate with ESP devices. Commands only work with ESP8266 devices running a specific Teltonika configuration.
+Implements a ubus module that can communicate with ESP devices. Commands only work with ESP8266 devices running a [specific Teltonika configuration.](https://github.com/janenasl/esp_control_over_serial)
 
 Provides the following methods:
 
